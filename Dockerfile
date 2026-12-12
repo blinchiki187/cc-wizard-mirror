@@ -1,9 +1,9 @@
-FROM golang:1.25
+FROM golang:1.25@sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80
 RUN mkdir /backend
 COPY  --parents ["api", "cli", "internal", "go.mod", "go.sum", "app.go", "/backend/"]
 RUN go build -C /backend -o gobackend
 
-FROM node:slim
+FROM node:slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
 RUN mkdir /home/node/wizard
 COPY --from=0 /backend/gobackend /home/node/wizard/gobackend
 
