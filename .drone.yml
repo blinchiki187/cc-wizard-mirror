@@ -3,7 +3,7 @@ kind: pipeline
 name: build and publish co-op cloud wizard
 steps:
   - name: build and publish image
-    image: plugins/docker
+    image: plugins/docker@sha256:58feaf03eb7956e0d327ed2b58fcf56a3ce413a4e821cd24ca1997d05ca993a4
     settings:
       auto_tag: true
       username:
